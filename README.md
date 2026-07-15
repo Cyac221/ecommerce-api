@@ -117,10 +117,3 @@ Each line item's `unit_price` is automatically taken from the product's current 
 
 - Input schemas (`ProductCreate`, `OrderCreate`) are kept separate from output schemas (`ProductOut`, `OrderOut`): the API never exposes or accepts more fields than necessary.
 - `POST /orders` validates that **all** products exist before creating the order, preventing orphaned orders if a `product_id` turns out to be invalid partway through the request.
-- Database credentials live in a local `.env` file, never hardcoded or committed to version control.
-
-## Next steps
-
-- Automated tests with `pytest`
-- Endpoints for `Customer` and `Category`
-- Dockerize
