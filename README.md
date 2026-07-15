@@ -1,13 +1,14 @@
 # Ecommerce API
 
-A practice project: an ecommerce REST API built with **FastAPI**, **SQLAlchemy**, and **SQLite**, as an exercise to learn data engineering and API development.
+A practice project: an ecommerce REST API built with **FastAPI**, **SQLAlchemy**, and **PostgreSQL**, as an exercise to learn data engineering and API development.
 
 ## Stack
 
 - **FastAPI** — web framework for building the API
 - **SQLAlchemy** — ORM for modeling and querying the database
-- **SQLite** — database (local file, no server required)
+- **PostgreSQL** — relational database
 - **Pydantic** — data validation and serialization
+- **python-dotenv** — loads database credentials from a local `.env` file (never committed)
 
 ## Project structure
 
@@ -18,6 +19,7 @@ A practice project: an ecommerce REST API built with **FastAPI**, **SQLAlchemy**
 ├── .gitignore
 ├── README.md
 └── ecommerce_api/
+    ├── .env                  # DATABASE_URL and other secrets (not committed)
     └── app/
         ├── __init__.py
         ├── database.py       # engine, session, get_db() dependency
@@ -36,6 +38,24 @@ A practice project: an ecommerce REST API built with **FastAPI**, **SQLAlchemy**
 - **OrderItem** — line items of an order (bridge table between `Order` and `Product`, resolving the many-to-many relationship and storing quantity and price at time of purchase)
 
 ## Setup
+
+### 1. Create the PostgreSQL database
+
+With PostgreSQL installed and running, create a database (e.g. via `psql` or pgAdmin):
+
+```sql
+CREATE DATABASE ecommerce_db;
+```
+
+### 2. Configure environment variables
+
+Create a `.env` file inside `ecommerce_api/` with your connection string:
+
+```
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/ecommerce_db
+```
+
+### 3. Install dependencies
 
 From the project root:
 
@@ -97,6 +117,7 @@ Each line item's `unit_price` is automatically taken from the product's current 
 
 - Input schemas (`ProductCreate`, `OrderCreate`) are kept separate from output schemas (`ProductOut`, `OrderOut`): the API never exposes or accepts more fields than necessary.
 - `POST /orders` validates that **all** products exist before creating the order, preventing orphaned orders if a `product_id` turns out to be invalid partway through the request.
+- Database credentials live in a local `.env` file, never hardcoded or committed to version control.
 
 ## Next steps
 
